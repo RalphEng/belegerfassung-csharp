@@ -1,0 +1,98 @@
+{
+    "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
+    "name": "belegerfassung-csharp",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "app",
+    "workspaceFolder": "/workspaces/belegerfassung-csharp",
+
+    "features": {
+        "ghcr.io/devcontainers/features/dotnet:2": {
+            "version": "10.0"
+        },
+        "ghcr.io/devcontainers/features/github-cli:1": {}
+    },
+
+    "init": true,
+    "updateRemoteUserUID": true,
+    "remoteUser": "vscode",
+
+    "mounts": [
+        "source=${localEnv:HOME}${localEnv:USERPROFILE}/dev/.claude-devcontainers/belegerfassung-csharp/.claude,target=/home/vscode/.claude,type=bind,consistency=cached",
+        "source=belegerfassung-csharp-nuget-${devcontainerId},target=/home/vscode/.nuget/packages,type=volume",
+        "source=belegerfassung-csharp-bashhistory-${devcontainerId},target=/commandhistory,type=volume",
+        "source=belegerfassung-csharp-gh-${devcontainerId},target=/home/vscode/.config/gh,type=volume",
+        "source=${localEnv:HOME}${localEnv:USERPROFILE}/.ssh,target=/home/vscode/.ssh,type=bind,readonly",
+        "source=${localEnv:HOME}${localEnv:USERPROFILE}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,readonly"
+    ],
+
+    "containerEnv": {
+        "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
+        "GIT_CONFIG_GLOBAL": "/home/vscode/.gitconfig.local",
+        "NODE_OPTIONS": "--max-old-space-size=4096",
+        "POWERLEVEL9K_DISABLE_GITSTATUS": "true",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "ConnectionStrings__Default": "Host=db;Port=5432;Database=belegerfassung;Username=belegerfassung;Password=belegerfassung",
+        "Keycloak__Authority": "http://localhost:8081/realms/belegerfassung",
+        "Keycloak__MetadataAddress": "http://keycloak:8081/realms/belegerfassung/.well-known/openid-configuration",
+        "DB_HOST": "db",
+        "DB_PORT": "5432",
+        "DB_NAME": "belegerfassung",
+        "DB_USER": "belegerfassung",
+        "DB_PASSWORD": "belegerfassung",
+        "MAIL_HOST": "mail",
+        "MAIL_PORT": "1025",
+        "MAILPIT_HTTP": "http://mail:8025",
+        "KEYCLOAK_AUTH_SERVER_URL": "http://localhost:8081",
+        "KEYCLOAK_INTERNAL_URL": "http://keycloak:8081",
+        "KEYCLOAK_REALM": "belegerfassung",
+        "OIDC_ISSUER_URI": "http://localhost:8081/realms/belegerfassung",
+        "OIDC_JWK_SET_URI": "http://keycloak:8081/realms/belegerfassung/protocol/openid-connect/certs",
+        "DISPLAY": ":0",
+        "ANONYMIZED_TELEMETRY": "false",
+        "ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}"
+    },
+
+    "initializeCommand": "mkdir -p \"$HOME/dev/.claude-devcontainers/belegerfassung-csharp/.claude\" && (test -f \"$HOME/.gitconfig\" || touch \"$HOME/.gitconfig\")",
+
+    "postCreateCommand": ["bash", ".devcontainer/post-create.sh"],
+
+    "postStartCommand": ["bash", "-c", "git config --global --add safe.directory ${containerWorkspaceFolder}"],
+
+    "forwardPorts": [8080, 8081, 5173, 5432, 8025, 1025],
+    "portsAttributes": {
+        "8080": { "label": "ASP.NET Core",    "onAutoForward": "notify" },
+        "8081": { "label": "Keycloak",        "onAutoForward": "notify" },
+        "5173": { "label": "Vite (Frontend)", "onAutoForward": "notify" },
+        "5432": { "label": "PostgreSQL",       "onAutoForward": "silent" },
+        "8025": { "label": "Mailpit UI",       "onAutoForward": "silent" },
+        "1025": { "label": "Mailpit SMTP",     "onAutoForward": "silent" }
+    },
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-dotnettools.csharp",
+                "ms-dotnettools.csdevkit",
+                "dbaeumer.vscode-eslint",
+                "esbenp.prettier-vscode",
+                "ms-playwright.playwright",
+                "Anthropic.claude-code"
+            ],
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "zsh",
+                "terminal.integrated.profiles.linux": {
+                    "bash": { "path": "bash", "icon": "terminal-bash" },
+                    "zsh":  { "path": "zsh" }
+                },
+                "files.eol": "\n",
+                "files.trimTrailingWhitespace": true,
+                "files.insertFinalNewline": true,
+                "files.trimFinalNewlines": true,
+                "editor.tabSize": 4,
+                "editor.insertSpaces": true,
+                "dotnet.defaultSolution": "disable"
+            }
+        }
+    }
+}
