@@ -125,4 +125,9 @@ Offene Hinweise:
 
 - ASP.NET Core nutzt `Authority` (öffentlicher Issuer) + `MetadataAddress` (interner Discovery-Host)
   statt Spring-`jwk-set-uri` — App-Code dafür existiert noch nicht (Skelett offen).
-- DevContainer im echten Bau noch **nicht verifiziert** (Stand dieser Erstellung).
+- Der `db`-Service publisht **keinen Host-Port** (anders als der Java-Goldstandard): so laufen Java-
+  und C#-Projekt parallel ohne 5432-Konflikt; intern `db:5432`, extern via VS-Code-forwardPorts.
+- DevContainer im echten Bau **verifiziert** (2026-06-17, sauberer `devcontainer up`): .NET SDK
+  **10.0.301**; Services app/db/mail/keycloak up (parallel zum Java-Projekt); Keycloak `UP` + Realm
+  importiert; `dotnet restore` korrekt als „übersprungen"; Playwright (chromium-1228) + browser-use
+  0.13.1 (chromium-1223) installiert; `uvx` vorhanden.
